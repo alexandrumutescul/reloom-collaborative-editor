@@ -1,0 +1,12 @@
+{
+  "name": "reloom-shell-foundation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node server.mjs --build",
+    "start": "node server.mjs",
+    "lint": "node server.mjs --check",
+    "test": "node server.mjs --test"
+  }
+}

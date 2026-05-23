@@ -1,0 +1,194 @@
+.doc-editor {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(100, 116, 139, 0.28);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.doc-editor__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.doc-editor__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.doc-editor__add,
+.doc-editor__control {
+  min-height: 2.25rem;
+  border: 1px solid rgba(37, 99, 235, 0.32);
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: #1d4ed8;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.doc-editor__add {
+  padding: 0.55rem 0.9rem;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.doc-editor__control {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.doc-editor__control--danger {
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #b91c1c;
+}
+
+.doc-editor__add:hover:not(:disabled),
+.doc-editor__control:hover:not(:disabled),
+.doc-editor__add:focus-visible,
+.doc-editor__control:focus-visible {
+  filter: brightness(0.96);
+  outline: 3px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 2px;
+}
+
+.doc-editor__control--danger:focus-visible {
+  outline-color: rgba(220, 38, 38, 0.2);
+}
+
+.doc-editor__add:disabled,
+.doc-editor__control:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.doc-editor__blocks {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.doc-editor__block {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(100, 116, 139, 0.26);
+  border-left: 0.35rem solid #64748b;
+  border-radius: 0.85rem;
+  background: #ffffff;
+}
+
+.doc-editor__block--heading {
+  border-left-color: #7c3aed;
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.1), #ffffff 42%);
+}
+
+.doc-editor__block--paragraph {
+  border-left-color: #2563eb;
+}
+
+.doc-editor__block--checklist,
+.doc-editor__block--note {
+  border-left-color: #0891b2;
+}
+
+.doc-editor__block--footer {
+  border-left-color: #475569;
+  background: #f8fafc;
+}
+
+.doc-editor__block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.doc-editor__block-type {
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doc-editor__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.doc-editor__input {
+  width: 100%;
+  min-height: 2.75rem;
+  resize: vertical;
+  border: 1px solid rgba(100, 116, 139, 0.34);
+  border-radius: 0.65rem;
+  padding: 0.72rem 0.8rem;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  line-height: 1.45;
+}
+
+.doc-editor__block--heading .doc-editor__input {
+  min-height: 3rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.doc-editor__input:focus {
+  border-color: #2563eb;
+  outline: 3px solid rgba(37, 99, 235, 0.18);
+}
+
+@media (max-width: 768px) {
+  .doc-editor {
+    padding: 0.85rem;
+  }
+
+  .doc-editor__header,
+  .doc-editor__block-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .doc-editor__add,
+  .doc-editor__controls,
+  .doc-editor__control {
+    width: 100%;
+  }
+
+  .doc-editor__controls {
+    justify-content: stretch;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .doc-editor,
+  .doc-editor__block,
+  .doc-editor__input,
+  .doc-editor__control {
+    background-color: #111827;
+    color: #e5e7eb;
+  }
+
+  .doc-editor__block--heading {
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.22), #111827 48%);
+  }
+
+  .doc-editor__block--footer {
+    background: #0f172a;
+  }
+
+  .doc-editor__block-type {
+    color: #cbd5e1;
+  }
+}
